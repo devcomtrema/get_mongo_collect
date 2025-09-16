@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mongo DB Inspector</title>
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 font-sans antialiased">
+
+    <div class="flex h-screen bg-gray-200">
+        
+        <aside class="w-80 flex-shrink-0 bg-gray-800 text-gray-200 p-4 flex flex-col">
+            <header class="mb-6">
+                <h1 class="text-2xl font-bold text-white flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4M4 7l8 5 8-5"/></svg>
+                    DB Inspector
+                </h1>
+            </header>
+            <nav id="db-navigation" class="flex-grow space-y-2 overflow-y-auto">
+                <p class="text-gray-500">Loading databases...</p>
+            </nav>
+        </aside>
+
+        <main class="flex-1 p-6 sm:p-8 overflow-y-auto">
+            <div id="content-header" class="flex justify-between items-center mb-6 hidden">
+                <h2 id="content-title" class="text-3xl font-bold text-gray-800"></h2>
+                <button id="backup-btn" class="flex items-center bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg transition duration-300 shadow-md">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                    Backup Database
+                </button>
+            </div>
+            
+            <div id="status-message" class="mb-4"></div>
+
+            <div id="data-viewer-container" class="bg-gray-900 text-white p-6 rounded-lg shadow-xl hidden">
+                 <pre class="whitespace-pre-wrap break-all"><code id="data-viewer" class="text-sm"></code></pre>
+            </div>
+
+            <div id="welcome-placeholder" class="text-center text-gray-500 mt-20">
+                <p class="text-2xl">Select a database from the sidebar to begin.</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>

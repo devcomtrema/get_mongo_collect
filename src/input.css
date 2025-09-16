@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.collections-panel {
+  transition: max-height 0.5s ease-in-out, opacity 0.3s ease-in-out;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.collections-panel.open {
+  max-height: 500px; /* Um valor alto o suficiente para caber as coleções */
+  opacity: 1;
+}
